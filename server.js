@@ -8,7 +8,7 @@ const fsp = require('node:fs/promises');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const HOST = '127.0.0.1';
+const HOST = process.env.RENDER ? '0.0.0.0' : '127.0.0.1';
 const PORT = Number(process.env.PORT) || 8787;
 const PAGE_FILE = path.join(__dirname, 'index.html');
 const DATA_FILE = process.env.HYV_DATA_FILE || path.join(__dirname, 'data', 'db.json');
