@@ -1,0 +1,1412 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="hyv-type" content="tool">
+<meta name="hyv-layout" content="document">
+<meta name="hyv-look" content="own">
+<meta name="color-scheme" content="light">
+<title>الوهاج للأساتذة</title>
+<style>
+/* Look: the Alwahaj brand. Blue for navigation and headings, green for the main action and the logo check mark.
+   White cards on a soft grey page, one reading column, and a white exam sheet that prints as the paper. */
+:root {
+  --bg: #f0f4f9; --surface: #ffffff; --ink: #14202f; --muted: #53607a; --line: #dde4ee; --field: #c3cedc;
+  --accent: #1d4f91; --accent-hover: #173f75; --accent-soft: #e8f0fb; --accent-ink: #ffffff;
+  --green: #1b7a50; --green-hover: #156443; --green-soft: #e4f4ec;
+  --warn-bg: #fff6df; --warn-ink: #6a4400; --warn-line: #ecd296;
+  --bad-bg: #fdeceb; --bad-ink: #9a1d14; --bad-line: #efb9b3;
+  --radius: 16px; --radius-sm: 12px;
+  --shadow: 0 1px 2px rgba(20,32,47,.05), 0 6px 18px rgba(20,32,47,.06);
+  --font: "Cairo", "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Kufi Arabic", "Geeza Pro", "Arabic Typesetting", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { font-size: clamp(16px, calc(15px + .2vw), 18px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); line-height: 1.75; -webkit-text-size-adjust: 100%; }
+a { color: var(--accent); font-weight: 600; }
+h1, h2, h3, h4 { line-height: 1.35; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 14px 14px 96px; }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+
+/* Header: logo, name and one line */
+.site-header { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.logo { flex: 0 0 auto; width: 58px; height: 58px; }
+.site-header h1 { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+.lede { color: var(--muted); font-size: .9375rem; line-height: 1.6; margin-top: 2px; }
+
+/* Buttons: blue for the usual actions, green for the main one, with clear hover and focus */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; font: inherit; font-weight: 700; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; text-align: center; transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s; }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible, summary:focus-visible, .tab:focus-visible { outline: 3px solid #7fa8dc; outline-offset: 2px; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 2px 6px rgba(29,79,145,.22); }
+.btn.primary:hover { background: var(--accent-hover); }
+.btn.secondary { background: var(--surface); color: var(--accent); border-color: var(--field); }
+.btn.secondary:hover { background: var(--accent-soft); border-color: var(--accent); }
+.btn.danger { background: transparent; color: var(--bad-ink); border-color: var(--bad-line); }
+.btn.danger:hover { background: var(--bad-bg); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn.big { width: 100%; min-height: 58px; font-size: 1.1875rem; margin-top: 8px; }
+.btn.big.primary { background: var(--green); box-shadow: 0 3px 10px rgba(27,122,80,.25); }
+.btn.big.primary:hover { background: var(--green-hover); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch; }
+.row > input { flex: 1 1 200px; }
+
+/* Cards and notices */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h2 { font-size: 1.25rem; font-weight: 800; }
+.step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.step-head h2 { line-height: 1.3; }
+.step-num { flex: 0 0 auto; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-weight: 800; font-size: 1rem; }
+.intro { margin: 0 2px 14px; }
+.notice { border: 1px solid; border-radius: 12px; padding: 14px 16px; margin: 0 0 14px; }
+.notice.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-ink); }
+.notice.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-ink); }
+.notice p + .btn { margin-top: 10px; }
+.status { font-weight: 600; margin-top: 12px; }
+
+/* Settings */
+details.card > summary, details.advanced > summary { cursor: pointer; font-weight: 800; font-size: 1.125rem; min-height: 44px; display: flex; align-items: center; }
+details.card > summary { margin: -4px 0; }
+.settings-body { display: grid; gap: 12px; margin-top: 12px; }
+.settings-body > p a { word-break: break-all; }
+details.advanced { border-top: 1px dashed var(--line); padding-top: 12px; }
+details.advanced > summary { font-size: 1rem; color: var(--muted); }
+.advanced .row, .advanced label { margin-top: 8px; }
+
+/* Form */
+.grid { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 14px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label, fieldset legend { font-weight: 700; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 6px; }
+input, textarea, select { font: inherit; font-size: 1rem; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid var(--field); border-radius: 10px; background: #fff; color: var(--ink); }
+textarea { min-height: 96px; resize: vertical; line-height: 1.7; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.span-2 { grid-column: 1 / -1; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; display: inline-flex; }
+.chip input { position: absolute; inset: 0; opacity: 0; margin: 0; min-height: 0; width: 100%; height: 100%; cursor: pointer; }
+.chip span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--field); border-radius: 999px; background: #fff; font-weight: 600; }
+.chip input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.chip:hover span { border-color: var(--accent); }
+.chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.form-error { margin-top: 14px; }
+
+/* Lesson suggestions: a head row with the button, then a checklist to review */
+.field-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.btn.compact { min-height: 40px; padding: 0 14px; font-size: .9375rem; }
+.suggest { background: #fbfdfb; border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+.checklist { display: grid; gap: 8px; }
+.check-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.check-row input[type="checkbox"] { flex: 0 0 22px; width: 22px; height: 22px; min-height: 22px; padding: 0; margin: 0; accent-color: var(--accent); }
+.check-row input[type="text"] { flex: 1 1 auto; min-width: 0; }
+.check-row > span { font-weight: 700; }
+
+/* Loading */
+.loading { display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 16px; }
+.spinner { flex: 0 0 auto; width: 30px; height: 30px; border: 3px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+/* Result */
+.result { margin-top: 24px; }
+.result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.result-head h2 { font-size: 1.5rem; font-weight: 800; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-top: 14px; }
+.tab { flex: 1 1 0; min-height: 48px; padding: 0 10px; background: none; border: 0; border-bottom: 3px solid transparent; font: inherit; font-weight: 700; color: var(--muted); cursor: pointer; margin-bottom: -1px; }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:hover { color: var(--accent); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.toolbar .btn { flex: 1 1 150px; }
+.toolbar .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.hint { color: var(--muted); font-size: .875rem; margin-top: 8px; }
+
+/* The exam sheet */
+.sheet { background: #fff; color: #161d18; border: 1px solid var(--line); border-top: 6px solid var(--green); border-radius: 6px; padding: clamp(18px, 4vw, 34px); box-shadow: 0 1px 2px rgba(24,35,29,.06); line-height: 1.85; overflow-wrap: anywhere; }
+.sheet.editing { outline: 2px dashed var(--accent); outline-offset: 6px; }
+.sheet-top { text-align: center; font-size: .8125rem; color: #3d4a42; line-height: 1.5; }
+.sheet-top p + p { font-weight: 700; }
+.sheet-title { display: block; width: 100%; text-align: center; font-size: 1.25rem; font-weight: 800; margin: 14px 0 6px; }
+.sheet-sub { text-align: center; color: #3d4a42; font-weight: 600; }
+/* Header of the paper: three columns like the printed model. Right: school and date. Middle: the exam title in a thick frame. Left: level and duration. */
+.head-wrap { margin: 18px 0 4px; }
+.head-table { width: 100%; border-collapse: collapse; table-layout: fixed; border: 1.5px solid #161d18; font-size: .9375rem; }
+.head-table td { padding: 8px; vertical-align: middle; text-align: center; overflow-wrap: anywhere; }
+.head-table td + td { border-inline-start: 1px solid #161d18; }
+.head-line { line-height: 1.6; }
+.head-side .head-line + .head-line { margin-top: 6px; padding-top: 6px; border-top: 1px solid #161d18; }
+.head-mid { padding: 10px 12px; }
+.head-title { border: 2.5px solid #161d18; padding: 8px 10px; font-size: 1.0625rem; font-weight: 800; line-height: 1.6; }
+.head-title-line { display: block; }
+.flabel { font-size: .8125rem; color: #55625a; font-weight: 700; }
+.fval { font-weight: 600; }
+.fblank { display: block; min-height: 1.6em; border-bottom: 1px dotted #6d786f; }
+.instr { margin: 14px 0; }
+.instr h3, .ex-title { font-size: 1rem; font-weight: 800; color: var(--accent); }
+.sheet .ex-title { margin-top: 18px; padding-bottom: 4px; border-bottom: 1px solid #e4ebe5; }
+.instr ul { margin: 6px 0 0; padding-inline-start: 22px; }
+.question { margin-top: 10px; }
+.q-text { font-weight: 600; }
+.situation { margin: 8px 0 0; line-height: 1.8; }
+.q-num { font-weight: 800; margin-inline-end: 4px; }
+.lines i { display: block; height: 2em; border-bottom: 1px dotted #8a958d; }
+.sheet .q-block { margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid #e4ebe5; }
+.q-head { font-size: 1rem; font-weight: 800; }
+.answer-label { font-size: .8125rem; font-weight: 800; color: #55625a; margin-top: 8px; }
+.answer { white-space: pre-line; background: #f5f8f5; border-radius: 8px; padding: 10px 14px; margin-top: 4px; }
+.tbl-wrap { overflow-x: auto; margin-top: 6px; }
+table.scheme { width: 100%; border-collapse: collapse; min-width: 280px; font-size: .9375rem; }
+table.scheme th, table.scheme td { border: 1px solid #cfd9d1; padding: 8px 10px; text-align: start; vertical-align: top; }
+table.scheme thead th { background: var(--accent-soft); font-weight: 800; }
+table.scheme tfoot th { background: #f5f8f5; font-weight: 800; }
+table.scheme .num { text-align: center; width: 90px; font-variant-numeric: tabular-nums; }
+.grand-total { margin-top: 18px; text-align: end; font-weight: 800; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+/* Success line at the foot of the student paper: one short line, centred, with a thin top rule */
+.sheet .sheet-footer { margin: 18px 0 0; padding-top: 6px; border-top: 1px solid #cfd9d1; text-align: center; font-size: .8125rem; color: #3d4a42; white-space: nowrap; break-inside: avoid; }
+/* Figures: one drawing under the exercise statement, black and white, at most 420 px wide */
+.ex-figure { margin: 10px 0 4px; text-align: center; break-inside: avoid; }
+.ex-figure svg { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; color: #000; overflow: visible; }
+/* Two sheets: page 1 ends with the flip note and its number, page 2 starts with a small subject line and ends with its number.
+   All of this stays hidden unless the paper runs to two sheets (the class is set while printing). */
+.page-foot { display: none; align-items: center; gap: 12px; margin-top: auto; padding-top: 8px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.page-foot .flip { flex: 1 1 auto; text-align: center; }
+.page-foot .pageno { margin-inline-start: auto; }
+.page2-line { display: none; text-align: center; color: #3d4a42; font-weight: 600; font-size: .875rem; margin-bottom: 6px; }
+.sheet.two-pages .page { display: flex; flex-direction: column; }
+.sheet.two-pages .page-foot { display: flex; }
+.sheet.two-pages .page2-line { display: block; }
+
+/* Toast */
+.toast { position: fixed; inset-inline: 16px; bottom: 16px; margin-inline: auto; max-width: 420px; background: var(--ink); color: #fff; padding: 12px 16px; border-radius: 10px; text-align: center; font-weight: 600; z-index: 10; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+
+/* Phones: full-width header button, smaller logo, tighter cards */
+@media (max-width: 479px) {
+  .site-header .btn { width: 100%; }
+  .site-header h1 { font-size: 1.4rem; }
+  .logo { width: 48px; height: 48px; }
+  .card { padding: 16px; }
+  .result-head .btn { flex: 1 1 100%; }
+}
+
+/* Wider screens */
+@media (min-width: 640px) {
+  .wrap { padding-top: 28px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 16px 18px; }
+  .span-2 { grid-column: 1 / -1; }
+  .card { padding: 24px; }
+}
+
+/* Printing: only the visible tab, as clean paper, centred on A4 (210 mm wide, 15 mm side margins) */
+@media print {
+  @page { size: A4; margin: 14mm 15mm; }
+  .sheet .q-block { margin-top: 10px; padding-bottom: 8px; }
+  .sheet .ex-title { margin-top: 10px; }
+  html, body { background: #fff; color: #000; }
+  body { font-size: 10.5pt; }
+  .wrap { max-width: none; padding: 0; }
+  .no-print, .site-header, .card, #keyNotice, #status, .toast, #errorBox, #loading, #notices, .result-head { display: none !important; }
+  .sheet { border: 0; border-top: 0; border-radius: 0; padding: 0; box-shadow: none; color: #000; line-height: 1.45; outline: none !important; margin-inline: auto; }
+  .sheet-top, .flabel, .sheet-sub { color: #000; }
+  .sheet .sheet-footer { color: #000; border-top-color: #000; }
+  .sheet .q-block, .sheet .question, .sheet tr, .sheet .fields, .sheet .ex-figure { break-inside: avoid; }
+  .sheet .ex-title, .sheet .q-head, .sheet .answer-label, .sheet h3 { break-after: avoid; }
+  .sheet.two-pages .page-2 { break-before: page; }
+  .sheet .ex-title { color: #000; }
+  .sheet .lines i, .fblank { border-bottom-color: #000; }
+  .sheet .answer { background: none; border: 1px solid #999; }
+  .sheet .tbl-wrap { overflow: visible; }
+  table.scheme { min-width: 0; }
+  table.scheme th, table.scheme td { border-color: #000; }
+  table.scheme thead th, table.scheme tfoot th { background: none; }
+  .head-table, .head-table td, .head-title { border-color: #000; color: #000; }
+}
+/* The same paper look, applied while the sheet is measured for one page before printing (fitSheetToPage). Keep in step with @media print. */
+body.is-printing { background: #fff; color: #000; font-size: 10.5pt; }
+body.is-printing .wrap { max-width: none; padding: 0; }
+body.is-printing .sheet { border: 0; border-top: 0; border-radius: 0; padding: 0; box-shadow: none; color: #000; line-height: 1.45; margin-inline: auto; }
+body.is-printing .sheet .q-block { margin-top: 10px; padding-bottom: 8px; }
+body.is-printing .sheet .ex-title { margin-top: 10px; color: #000; }
+body.is-printing .sheet .answer { background: none; border: 1px solid #999; }
+body.is-printing .sheet .tbl-wrap { overflow: visible; }
+body.is-printing table.scheme { min-width: 0; }
+body.is-printing .head-table, body.is-printing .head-table td, body.is-printing .head-title { border-color: #000; color: #000; }
+body.is-printing .sheet-top, body.is-printing .flabel, body.is-printing .sheet-sub { color: #000; }
+body.is-printing .sheet .sheet-footer { color: #000; border-top-color: #000; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header no-print">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="16" fill="#1d4f91"/>
+        <path d="M32 21.5C27.2 18.6 20.2 18 12 19.8V45.2C20.2 43.4 27.2 44 32 46.9C36.8 44 43.8 43.4 52 45.2V19.8C43.8 18 36.8 18.6 32 21.5Z" fill="#ffffff"/>
+        <path d="M32 21.5V46.9" stroke="#1d4f91" stroke-width="2.2"/>
+        <path d="M19.5 33.5L27.5 41.5L44.5 24.5" fill="none" stroke="#1b7a50" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>الوهاج للأساتذة</h1>
+        <p class="lede">مولّد الفروض والامتحانات: موضوع وتصحيح نموذجي بضغطة واحدة، على طريقة البرنامج الجزائري.</p>
+      </div>
+    </div>
+    <button type="button" class="btn secondary" id="openSettings" aria-controls="settings">الإعدادات</button>
+  </header>
+
+  <div class="notice warn no-print" id="keyNotice" hidden>
+    <p><strong>ما عندكش مفتاح Gemini بعد.</strong> ادخل إلى الإعدادات، ألصق المفتاح، وبعدها اضغط زر التوليد.</p>
+    <button type="button" class="btn primary" id="keyNoticeBtn">افتح الإعدادات</button>
+  </div>
+
+  <details class="card no-print" id="settings">
+    <summary>الإعدادات: مفتاح Gemini</summary>
+    <div class="settings-body">
+      <p>المفتاح مجاني. خذه من <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>: سجّل بحساب Google ثم اضغط «Create API key».</p>
+      <p class="muted small">المفتاح يبقى محفوظاً في هذا المتصفح فقط، ولا يُرسل إلا مباشرة إلى Google عند التوليد. ما يمرّ على أي خادم آخر.</p>
+      <div class="field">
+        <label for="apiKey">مفتاح Gemini</label>
+        <div class="row">
+          <input id="apiKey" type="password" dir="ltr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza…">
+          <button type="button" class="btn secondary" id="toggleKey" aria-controls="apiKey">إظهار</button>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn primary" id="saveKey">حفظ المفتاح</button>
+        <button type="button" class="btn danger" id="deleteKey">حذف المفتاح</button>
+      </div>
+      <p class="status" id="keyStatus" role="status"></p>
+      <details class="advanced">
+        <summary>إعدادات متقدمة</summary>
+        <div class="field">
+          <label for="model">اسم نموذج Gemini</label>
+          <div class="row">
+            <input id="model" dir="ltr" value="gemini-3.8-flash" spellcheck="false" autocomplete="off">
+            <button type="button" class="btn secondary" id="resetModel">الافتراضي</button>
+          </div>
+          <p class="muted small">اتركه كما هو. غيّره فقط إذا كان نموذج Flash آخر متاحاً لمفتاحك.</p>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <div class="form-area no-print">
+    <p class="muted small intro">القيم الظاهرة أمثلة، غيّرها كما تريد.</p>
+
+    <section class="card" aria-labelledby="step1">
+      <div class="step-head"><span class="step-num" aria-hidden="true">١</span><h2 id="step1">المادة والمستوى</h2></div>
+      <div class="grid">
+        <div class="field">
+          <label for="subject">المادة *</label>
+        <select id="subject"><option value="الرياضيات" selected>الرياضيات</option><option value="اللغة العربية">اللغة العربية</option><option value="اللغة الفرنسية">اللغة الفرنسية</option><option value="اللغة الإنجليزية">اللغة الإنجليزية</option><option value="العلوم الفيزيائية والتكنولوجيا">العلوم الفيزيائية والتكنولوجيا</option><option value="علوم الطبيعة والحياة">علوم الطبيعة والحياة</option><option value="التاريخ والجغرافيا">التاريخ والجغرافيا</option><option value="التربية الإسلامية">التربية الإسلامية</option><option value="التربية المدنية">التربية المدنية</option><option value="التربية التشكيلية">التربية التشكيلية</option><option value="التربية الموسيقية">التربية الموسيقية</option><option value="التربية البدنية">التربية البدنية</option><option value="المعلوماتية">المعلوماتية</option><option value="اللغة الأمازيغية">اللغة الأمازيغية</option></select>
+        </div>
+        <div class="field">
+          <label for="level">المستوى (التعليم المتوسط) *</label>
+        <select id="level"><option value="السنة الأولى متوسط">السنة الأولى متوسط (1AM)</option><option value="السنة الثانية متوسط">السنة الثانية متوسط (2AM)</option><option value="السنة الثالثة متوسط">السنة الثالثة متوسط (3AM)</option><option value="السنة الرابعة متوسط" selected>السنة الرابعة متوسط (4AM)</option></select>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="step2">
+      <div class="step-head"><span class="step-num" aria-hidden="true">٢</span><h2 id="step2">الدروس</h2></div>
+      <div class="grid">
+        <div class="field span-2">
+          <div class="field-head">
+            <label for="lessons">الدروس أو المواضيع *</label>
+            <button type="button" class="btn secondary compact" id="suggestBtn" aria-controls="suggestPanel">اقترح الدروس</button>
+          </div>
+          <textarea id="lessons" rows="3" placeholder="مثال: المعادلات من الدرجة الأولى، النسب المئوية، المثلثات القائمة">المعادلات من الدرجة الأولى، النسب المئوية، المثلثات القائمة</textarea>
+          <p class="hint" id="suggestStatus" role="status" hidden></p>
+          <div class="suggest" id="suggestPanel" hidden>
+            <p class="small"><strong>راجع الدروس المقترحة.</strong> علّم ما تريد أخذه، وعدّل النص إن لزم، ثم اضغط «استعمل المختار».</p>
+            <div class="checklist" id="suggestList"></div>
+            <div class="row">
+              <button type="button" class="btn primary" id="applySuggest">استعمل المختار</button>
+              <button type="button" class="btn secondary" id="hideSuggest">إخفاء</button>
+            </div>
+            <p class="muted small">هذه اقتراحات من مفتاحك، وليست البرنامج الرسمي. راجعها قبل الاستعمال.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="step3">
+      <div class="step-head"><span class="step-num" aria-hidden="true">٣</span><h2 id="step3">الامتحان</h2></div>
+      <div class="grid">
+        <fieldset class="span-2">
+          <legend>نوع التقييم</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="type" value="فرض محروس" checked><span>فرض محروس</span></label>
+            <label class="chip"><input type="radio" name="type" value="اختبار فصلي"><span>اختبار فصلي</span></label>
+            <label class="chip"><input type="radio" name="type" value="امتحان"><span>امتحان</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="trimester">الفصل</label>
+          <select id="trimester">
+            <option value="الأول" selected>الفصل الأول</option>
+            <option value="الثاني">الفصل الثاني</option>
+            <option value="الثالث">الفصل الثالث</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="duration">المدة</label>
+          <input id="duration" list="durations" value="ساعة" placeholder="مثال: 45 دقيقة">
+          <datalist id="durations">
+            <option value="45 دقيقة"></option>
+            <option value="ساعة"></option>
+            <option value="ساعة و30 دقيقة"></option>
+            <option value="ساعتان"></option>
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label for="totalMarks">مجموع النقاط</label>
+          <input id="totalMarks" type="number" inputmode="numeric" min="1" max="100" step="0.5" value="20">
+        </div>
+        <div class="field">
+          <label for="exCount">عدد التمارين</label>
+          <input id="exCount" type="number" inputmode="numeric" min="1" max="6" step="1" value="3">
+        </div>
+
+        <fieldset class="span-2">
+          <legend>الصعوبة</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="difficulty" value="سهل"><span>سهل</span></label>
+            <label class="chip"><input type="radio" name="difficulty" value="متوسط" checked><span>متوسط</span></label>
+            <label class="chip"><input type="radio" name="difficulty" value="صعب"><span>صعب</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="span-2">
+          <legend>اللغة</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="lang" value="عربي" checked><span>عربي</span></label>
+            <label class="chip"><input type="radio" name="lang" value="فرنسي"><span>فرنسي</span></label>
+            <label class="chip"><input type="radio" name="lang" value="إنجليزي"><span>إنجليزي</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="step4">
+      <div class="step-head"><span class="step-num" aria-hidden="true">٤</span><h2 id="step4">معلومات الورقة</h2></div>
+      <div class="grid">
+        <div class="field">
+          <label for="school">اسم المؤسسة *</label>
+          <input id="school" placeholder="مثال: متوسطة الأمير عبد القادر" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="examDate">التاريخ *</label>
+          <input id="examDate" type="date" dir="ltr">
+        </div>
+        <label class="check-row span-2" for="showInstr"><input type="checkbox" id="showInstr" checked><span>إظهار التعليمات</span></label>
+      </div>
+    </section>
+
+    <p class="notice bad form-error" id="formError" role="alert" hidden></p>
+    <button type="button" class="btn primary big" id="generate">ولّد الموضوع والتصحيح</button>
+    <p class="hint">التوليد يستعمل مفتاحك ويأخذ عادة من 20 إلى 60 ثانية.</p>
+  </div>
+
+  <section class="result no-print-when-empty" id="result" aria-live="polite" hidden>
+    <div class="loading" id="loading" role="status" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <div>
+        <strong>جاري التوليد…</strong>
+        <p class="muted small">النموذج يكتب الموضوع والتصحيح. انتظر قليلاً ولا تغلق الصفحة.</p>
+      </div>
+    </div>
+
+    <div class="notice bad" id="errorBox" role="alert" hidden>
+      <p id="errorText"></p>
+      <button type="button" class="btn secondary" id="errorSettings" hidden>افتح الإعدادات</button>
+    </div>
+
+    <div id="output" hidden>
+      <div class="result-head no-print">
+        <h2>النتيجة</h2>
+        <button type="button" class="btn secondary" id="regen">إعادة التوليد</button>
+      </div>
+      <div id="notices"></div>
+
+      <div class="tabs no-print" role="tablist">
+        <button type="button" role="tab" class="tab" id="tabStudent" aria-controls="panelStudent" aria-selected="true">الموضوع</button>
+        <button type="button" role="tab" class="tab" id="tabScheme" aria-controls="panelScheme" aria-selected="false" tabindex="-1">التصحيح النموذجي</button>
+      </div>
+
+      <div class="panel" id="panelStudent" role="tabpanel" aria-labelledby="tabStudent" data-panel="student">
+        <div class="toolbar no-print">
+          <button type="button" class="btn secondary" data-act="print">طباعة / حفظ PDF</button>
+          <button type="button" class="btn secondary" data-act="copy">نسخ النص</button>
+          <button type="button" class="btn secondary" data-act="edit" aria-pressed="false">تعديل</button>
+        </div>
+        <div id="studentWrap"></div>
+        <p class="hint no-print">التعديل يضيع عند إعادة التوليد، فانسخ النص قبل ذلك.</p>
+      </div>
+
+      <div class="panel" id="panelScheme" role="tabpanel" aria-labelledby="tabScheme" data-panel="scheme" hidden>
+        <div class="toolbar no-print">
+          <button type="button" class="btn secondary" data-act="print">طباعة / حفظ PDF</button>
+          <button type="button" class="btn secondary" data-act="copy">نسخ النص</button>
+          <button type="button" class="btn secondary" data-act="edit" aria-pressed="false">تعديل</button>
+        </div>
+        <div id="schemeWrap"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<p class="toast" id="status" role="status" aria-live="polite" hidden></p>
+
+<script>
+(() => {
+  'use strict';
+
+  const DEFAULT_MODEL = 'gemini-3.8-flash';
+  const KEY_NAME = 'hyv-gemini-key';
+  const MODEL_NAME = 'hyv-gemini-model';
+  const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+
+  const $ = (id) => document.getElementById(id);
+
+  const MSG = {
+    noKey: 'ما عندكش مفتاح محفوظ. ادخل إلى الإعدادات وألصق المفتاح أولاً.',
+    network: 'تعذّر الاتصال بخدمة Gemini. تحقق من الإنترنت ثم أعد المحاولة.',
+    timeout: 'تأخّر الرد أكثر من اللازم. أعد المحاولة، أو قلّل عدد التمارين.',
+    quota: 'وصلت إلى حدّ الاستعمال المجاني لهذا المفتاح (الحصة). انتظر دقيقة ثم أعد المحاولة، أو جرّب نموذجاً آخر في الإعدادات المتقدمة.',
+    invalidKey: 'المفتاح غير صالح أو غير مفعّل لهذا النموذج. تحقق منه في الإعدادات، أو أنشئ مفتاحاً جديداً من Google AI Studio.',
+    badRequest: 'Google رفض الطلب. غالباً المفتاح غير صحيح أو اسم النموذج خاطئ. راجع الإعدادات.',
+    notFound: 'اسم النموذج غير معروف. غيّره في الإعدادات المتقدمة إلى نموذج Flash متاح.',
+    busy: 'خدمة Gemini مشغولة حالياً. أعد المحاولة بعد دقيقة.',
+    blocked: 'رفض النموذج هذا الطلب. غيّر صياغة الدروس وأعد المحاولة.',
+    tooLong: 'الجواب كان طويلاً أكثر من اللازم. قلّل عدد التمارين أو الدروس وأعد المحاولة.',
+    badShape: 'الجواب لم يخرج بالشكل المطلوب. اضغط «إعادة التوليد».',
+    unexpected: 'حدث خطأ غير متوقع. أعد المحاولة.',
+    copied: 'تم نسخ النص.',
+    copyFailed: 'تعذّر النسخ تلقائياً. حدّد النص يدوياً وانسخه.',
+    printBlocked: 'الطباعة غير متاحة في هذا العرض. افتح الصفحة في متصفحك ثم اطبعها.',
+    keySaved: 'تم حفظ المفتاح في هذا المتصفح.',
+    keyDeleted: 'تم حذف المفتاح من هذا المتصفح.',
+    noStorage: 'متصفحك يمنع التخزين هنا، لذلك سينسى المفتاح عند إغلاق الصفحة.',
+    suggestFail: 'تعذّر اقتراح الدروس، حاول مرة أخرى أو اكتبها يدوياً.',
+    suggestNoKey: 'ما عندكش مفتاح محفوظ. ادخل إلى الإعدادات وألصق المفتاح أولاً، ثم اضغط «اقترح الدروس».',
+    suggestLoading: 'جاري اقتراح الدروس…',
+    suggestNoneTicked: 'علّم درساً واحداً على الأقل، أو اكتب الدروس يدوياً.',
+    suggestApplied: 'تم وضع الدروس المختارة في حقل الدروس.'
+  };
+
+  const LABELS = {
+    ar: { dir: 'rtl', republic: 'الجمهورية الجزائرية الديمقراطية الشعبية', ministry: 'وزارة التربية الوطنية',
+      school: 'المؤسسة', klass: 'القسم', date: 'التاريخ', duration: 'المدة', marks: 'النقاط',
+      teacher: 'الأستاذ(ة)', subject: 'المادة', level: 'المستوى', instructions: 'التعليمات', scheme: 'سلّم التنقيط',
+      answer: 'الحل النموذجي', question: 'السؤال', pts: 'نقطة', step: 'الخطوة', points: 'النقاط', total: 'المجموع',
+      student: 'الموضوع', correction: 'التصحيح النموذجي', exercise: 'التمرين',
+      integration: 'الوضعية الإدماجية', flip: '↓ اقلب الورقة' },
+    fr: { dir: 'ltr', republic: 'République algérienne démocratique et populaire', ministry: "Ministère de l'Éducation nationale",
+      school: 'Établissement', klass: 'Classe', date: 'Date', duration: 'Durée', marks: 'Note sur',
+      teacher: 'Professeur', subject: 'Matière', level: 'Niveau', instructions: 'Consignes', scheme: 'Barème',
+      answer: 'Corrigé', question: 'Question', pts: 'pts', step: 'Étape', points: 'Points', total: 'Total',
+      student: 'Sujet', correction: 'Corrigé type', exercise: 'Exercice',
+      integration: "Situation d'intégration", flip: '↓ Tournez la page' },
+    en: { dir: 'ltr', republic: "People's Democratic Republic of Algeria", ministry: 'Ministry of National Education',
+      school: 'School', klass: 'Class', date: 'Date', duration: 'Duration', marks: 'Total marks',
+      teacher: 'Teacher', subject: 'Subject', level: 'Level', instructions: 'Instructions', scheme: 'Marking scheme',
+      answer: 'Model answer', question: 'Question', pts: 'marks', step: 'Step', points: 'Marks', total: 'Total',
+      student: 'Paper', correction: 'Model answers', exercise: 'Exercise',
+      integration: 'Integration situation', flip: '↓ Turn over' }
+  };
+
+  const LANG_CODE = { 'عربي': 'ar', 'فرنسي': 'fr', 'إنجليزي': 'en' };
+  const LANG_NAME = { ar: 'Arabic (Modern Standard Arabic, as used in Algerian school textbooks)', fr: 'French', en: 'English' };
+  const TYPE_EN = { 'فرض محروس': 'class test (فرض محروس)', 'اختبار فصلي': 'term test (اختبار الفصل)', 'امتحان': 'exam (امتحان)' };
+  const DIFF_EN = { 'سهل': 'easy', 'متوسط': 'medium', 'صعب': 'hard' };
+  const TERM_EN = { 'الأول': 'first term', 'الثاني': 'second term', 'الثالث': 'third term' };
+  // Subjects whose exercises may carry a drawing (the figure field of the model answer).
+  const FIGURE_SUBJECTS = ['الرياضيات', 'التاريخ والجغرافيا', 'علوم الطبيعة والحياة', 'المعلوماتية'];
+
+  // ---------- storage (falls back to memory if the browser blocks it) ----------
+  let storageOk = true;
+  try { localStorage.setItem('__hyv_test', '1'); localStorage.removeItem('__hyv_test'); } catch (e) { storageOk = false; }
+  const memory = {};
+  function getItem(k) {
+    if (storageOk) { try { return localStorage.getItem(k); } catch (e) { /* fall through */ } }
+    return Object.prototype.hasOwnProperty.call(memory, k) ? memory[k] : null;
+  }
+  function setItem(k, v) {
+    if (storageOk) { try { localStorage.setItem(k, v); return; } catch (e) { /* fall through */ } }
+    memory[k] = v;
+  }
+  function removeItem(k) {
+    delete memory[k];
+    if (storageOk) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } }
+  }
+
+  // ---------- small helpers ----------
+  function h(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else n.setAttribute(k, v === true ? '' : String(v));
+    }
+    for (const c of kids.flat()) {
+      if (c === null || c === undefined || c === false) continue;
+      n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+    }
+    return n;
+  }
+  const str = (v) => (v === null || v === undefined ? '' : String(v)).trim();
+  const num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0; };
+  const sum = (arr) => arr.reduce((a, b) => a + b, 0);
+  const fmt = (n) => String(Math.round(n * 100) / 100);
+  const close = (a, b) => Math.abs(a - b) < 0.01;
+  function appError(msg, opts) { const e = new Error(msg); e.userMessage = msg; e.needsSettings = !!(opts && opts.settings); return e; }
+
+  // ---------- key and model ----------
+  function getKey() { return str(getItem(KEY_NAME)); }
+  function readModel() {
+    const m = str(getItem(MODEL_NAME)) || DEFAULT_MODEL;
+    return /^[A-Za-z0-9._-]{3,60}$/.test(m) ? m : null;
+  }
+  function openSettings() {
+    $('settings').open = true;
+    $('settings').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $('apiKey').focus({ preventScroll: true }), 250);
+  }
+  function refreshKeyUI() {
+    const key = getKey();
+    if (key) {
+      $('keyStatus').textContent = 'مفتاح محفوظ في هذا المتصفح (ينتهي بـ ' + key.slice(-4) + ').';
+    } else {
+      $('keyStatus').textContent = 'لا يوجد مفتاح محفوظ حالياً.';
+    }
+    if (!storageOk) $('keyStatus').textContent += ' ' + MSG.noStorage;
+    $('keyNotice').hidden = !!key;
+  }
+  let toastTimer = null;
+  function toast(msg) {
+    const s = $('status');
+    s.textContent = msg;
+    s.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { s.hidden = true; }, 2800);
+  }
+  function saveKey() {
+    const v = str($('apiKey').value);
+    if (!v) { $('keyStatus').textContent = 'اكتب المفتاح أولاً، ثم اضغط حفظ.'; return; }
+    if (v.length < 20 || /\s/.test(v)) { $('keyStatus').textContent = 'هذا لا يبدو مفتاح Gemini صحيحاً. تأكد أنك نسخته كاملاً دون مسافات.'; return; }
+    setItem(KEY_NAME, v);
+    $('apiKey').value = '';
+    refreshKeyUI();
+    toast(MSG.keySaved);
+  }
+  function deleteKey() {
+    removeItem(KEY_NAME);
+    $('apiKey').value = '';
+    refreshKeyUI();
+    toast(MSG.keyDeleted);
+  }
+
+  // ---------- form ----------
+  function radio(name) {
+    const el = document.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : '';
+  }
+  function readForm() {
+    return {
+      subject: str($('subject').value),
+      level: str($('level').value),
+      lessons: str($('lessons').value),
+      type: radio('type'),
+      trimester: str($('trimester').value),
+      duration: str($('duration').value),
+      totalMarks: Number($('totalMarks').value),
+      exCount: Number($('exCount').value),
+      difficulty: radio('difficulty'),
+      lang: LANG_CODE[radio('lang')] || 'ar',
+      school: str($('school').value),
+      date: str($('examDate').value),
+      showInstructions: $('showInstr').checked
+    };
+  }
+  function validateForm(f) {
+    if (!f.subject) return 'اختر المادة.';
+    if (!f.level) return 'اختر المستوى.';
+    if (!f.school) return 'اكتب اسم المؤسسة.';
+    if (!dmyDate(f.date)) return 'اختر التاريخ.';
+    if (!f.lessons) return 'اكتب الدروس أو المواضيع التي يغطيها الفرض.';
+    if (!Number.isInteger(f.totalMarks) || f.totalMarks < 1 || f.totalMarks > 100) return 'مجموع النقاط يجب أن يكون عدداً صحيحاً بين 1 و100.';
+    if (!Number.isInteger(f.exCount) || f.exCount < 1 || f.exCount > 6) return 'عدد التمارين يجب أن يكون بين 1 و6.';
+    return '';
+  }
+
+  // ---------- prompt and API call ----------
+  function buildPrompt(f) {
+    const outLang = LANG_NAME[f.lang];
+    const figures = FIGURE_SUBJECTS.includes(f.subject);
+    const figureRule = figures ? `
+15. Figures (this subject only): when an exercise cannot be answered without a figure (a drawing, a graph, a map sketch, a diagram, a circuit, a geometric figure), give that exercise one "figure" string: a simple inline SVG drawing, from <svg to </svg>, with a viewBox attribute and no width or height attribute. Black and white only: strokes in black, fills none or white. Simple shapes only (line, polyline, polygon, rect, circle, ellipse, path, text, g). Any text in the drawing is at most three words, in the output language. No script, no style element, no image, no link, no event attribute, no external reference. Use single quotes for the SVG attributes so the JSON stays valid. At most about 40 elements. Exercises that need no figure have no "figure" key.` : '';
+    const figureShape = figures ? `      "figure": "optional, only when the exercise needs a figure: one inline SVG string (rule 15), otherwise leave this key out",\n` : '';
+    return `You are an experienced Algerian middle school (التعليم المتوسط, 1AM to 4AM) teacher who writes school papers for the Algerian Ministry of National Education curriculum (second generation programmes), in the style of the official middle school tests and, for the fourth year, of the BEM (شهادة التعليم المتوسط). Use the official terminology and the usual structure of Algerian papers (exercises, then 'الوضعية الإدماجية' / integrated situation when the subject normally has one, and the 'جودة الورقة' presentation mark when customary). Match the age and level of the grade given.
+
+Write one complete paper, with its model answers and marking scheme.
+
+Paper details:
+- Output language: ${outLang}. Every word a student or teacher reads (title, instructions, questions, answers, headings) must be in this language.
+- Type of paper: ${TYPE_EN[f.type] || f.type}
+- Subject: ${f.subject}
+- Level / grade: ${f.level}
+- Term: ${TERM_EN[f.trimester] || f.trimester} (الفصل ${f.trimester})
+- Lessons and topics to cover: ${f.lessons}
+- Duration: ${f.duration || 'not given, choose a suitable one'}
+- Total marks: ${f.totalMarks}
+- Number of exercises: ${f.exCount}
+- Difficulty: ${DIFF_EN[f.difficulty] || 'medium'}
+- School: ${f.school || '(not given)'}
+
+Rules:
+1. Stay within the lessons listed, at the level of the Algerian programme for this grade.
+2. Write exactly ${f.exCount} exercises. The LAST exercise is the integration situation (الوضعية الإدماجية), see rule 14. Every exercise before it is a simple exercise with 2 to 4 short questions, each question testing one resource of the lesson (a notion or fact, a method, or a value). Every question has a clear, checkable answer. If there is only one exercise, it is the integration situation alone.
+3. Question marks are whole numbers or halves (0.5). The marks of ALL questions together must add up to exactly ${f.totalMarks}.
+4. For each question, "scheme" lists the steps a correct answer must show, each with its marks. The marks of a question's steps must add up to exactly that question's marks. Steps say what the student must write or compute to earn the mark.
+5. "answer" is the full model solution, consistent with the scheme.
+6. Fit the amount of work to the duration.
+7. Math: plain text and Unicode only (×, ÷, −, √, ², ³, ≤, ≥, π, °, →). Write fractions as a/b. No LaTeX, no dollar signs, no markdown.
+8. Title style, in the output language: Arabic example "فرض محروس رقم 1 في مادة الرياضيات - الفصل الأول" or "اختبار الفصل الأول في مادة العلوم الطبيعية"; French example "Devoir surveillé n°1 de mathématiques - 1er trimestre"; English example "Class test no. 1 - Mathematics - First term".
+9. Do not write the answers inside the question text.
+10. Finish the whole paper: every exercise, every question, every scheme and the closing brackets of the JSON must be complete. Never stop in the middle.
+11. Exercise titles: write only the exercise number, with no topic name and no colon. In Arabic the title is "التمرين 1", "التمرين 2", and so on; in French "Exercice 1", in English "Exercise 1". Never add points such as "(5 نقاط)" or "(5 points)" to a title; the app adds the marks itself.
+12. Spelling: check every word, especially the Arabic instructions. The Arabic word for "carefully" is written بتأنٍّ (ب ت أ ن ٍّ), never بتأٍّن.
+13. The school name, the date, the duration, the level and the exam title (exam type, term and subject) are printed by the app in a header above your paper. Do not write any of them again inside the paper body: no school line, no date line, no duration line, no level line, no title line and no marks line in the instructions or the questions. Start the paper body with the instructions, then the exercises. The "title" field is for the record only: the app does not print it on the paper.
+14. The integration situation (the LAST exercise only): put a short, realistic context in its "situation" field, 3 to 5 lines, a school, home or everyday case that a pupil of this level knows, built on the subject and on the lessons listed above. Then give it 2 or 3 questions. Each question starts with an action verb: in Arabic قارن، اقترح، صنّف، رتّب، حدّد، اشرح (choose from these); in French Compare, Propose, Classe, Ordonne, Identifie, Explique; in English Compare, Propose, Classify, Order, Identify, Explain. The questions ask the pupil to use the situation together with the lesson, so no single memorised fact answers them. Give this exercise about a quarter of the total marks, as a soft guide only. The marks of all questions still add up to the total in rule 3.${figureRule}
+
+Return only one JSON object, with no text before or after it, in exactly this shape:
+{
+  "title": "paper title",
+  "instructions": ["short instruction for students", "another instruction"],
+  "exercises": [
+    {
+      "title": "exercise title",
+      "situation": "only for the last exercise: the short integration context; empty string for the other exercises",
+${figureShape}      "questions": [
+        {
+          "text": "the question as the student reads it",
+          "marks": 2,
+          "answer": "full model answer",
+          "scheme": [ { "step": "what the student must show", "marks": 1 } ]
+        }
+      ]
+    }
+  ]
+}`;
+  }
+
+  function parseJsonLoose(text) {
+    let t = str(text).replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '').trim();
+    try { return JSON.parse(t); } catch (e) { /* try the outer braces */ }
+    const a = t.indexOf('{');
+    const b = t.lastIndexOf('}');
+    if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e) { /* try the outer brackets */ } }
+    const c = t.indexOf('[');
+    const d = t.lastIndexOf(']');
+    if (c >= 0 && d > c) { try { return JSON.parse(t.slice(c, d + 1)); } catch (e) { /* give up */ } }
+    return null;
+  }
+
+  function explainHttp(status, data) {
+    const apiStatus = (data && data.error && data.error.status) || '';
+    if (status === 429 || apiStatus === 'RESOURCE_EXHAUSTED') return appError(MSG.quota, { settings: true });
+    if (status === 401 || status === 403 || apiStatus === 'PERMISSION_DENIED' || apiStatus === 'UNAUTHENTICATED') return appError(MSG.invalidKey, { settings: true });
+    if (status === 400) return appError(MSG.badRequest, { settings: true });
+    if (status === 404) return appError(MSG.notFound, { settings: true });
+    if (status >= 500) return appError(MSG.busy);
+    return appError('حدث خطأ من Google (رمز ' + status + '). أعد المحاولة.');
+  }
+
+  async function callGemini(prompt, key, model) {
+    key = String(key || '').replace(/[^\x21-\x7E]/g, '');
+    model = String(model || '').trim();
+    if (!key) throw appError('المفتاح فيه رموز غير صالحة. انسخه من جديد من Google AI Studio والصقه بدون مسافات أو حروف عربية.', { settings: true });
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 240000);
+    let res;
+    try {
+      res = await fetch(API_BASE + encodeURIComponent(model) + ':generateContent', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.7, maxOutputTokens: 32768 }
+        }),
+        signal: ctrl.signal
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      throw appError(e && e.name === 'AbortError' ? MSG.timeout : MSG.network + ' (التفاصيل: ' + (e && e.message ? e.message : 'غير معروفة') + ')');
+    }
+    clearTimeout(timer);
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok) throw explainHttp(res.status, data);
+
+    if (!data || !Array.isArray(data.candidates) || !data.candidates[0]) {
+      if (data && data.promptFeedback && data.promptFeedback.blockReason) throw appError(MSG.blocked);
+      throw appError(MSG.badShape);
+    }
+    const cand = data.candidates[0];
+    if (cand.finishReason === 'MAX_TOKENS') throw appError(MSG.tooLong);
+    // Any other reason other than a normal stop means the text may be partial: never show it as a full paper.
+    if (cand.finishReason && cand.finishReason !== 'STOP') throw appError(MSG.badShape);
+    const text = ((cand.content && cand.content.parts) || []).filter((p) => p && !p.thought).map((p) => p.text || '').join('');
+    const parsed = parseJsonLoose(text);
+    if (!parsed) throw appError(MSG.badShape);
+    return parsed;
+  }
+
+  // Model text cleanup: the correct spelling of بتأنٍّ, and exercise titles without a marks note
+  // (the app writes the exercise total itself, once, in the title).
+  const WRONG_CAREFULLY = /بتأ[ً-ْ]*ن[ً-ْ]*(?![ء-ي])/gu;
+  const MARKS_NOTE = /[(（]\s*\d+(?:[.,]\d+)?\s*(?:نقاط|نقطة|points?|pts?|marks?)\s*[)）]/giu;
+  function cleanText(v) { return str(v).replace(WRONG_CAREFULLY, 'بتأنٍّ'); }
+  function cleanTitle(v) { return cleanText(v).replace(MARKS_NOTE, '').replace(/\s{2,}/g, ' ').trim(); }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.exercises)) return null;
+    const exercises = raw.exercises.filter(Boolean).map((e, i) => ({
+      title: cleanTitle(e.title) || ('#' + (i + 1)),
+      situation: cleanText(e.situation),
+      figure: typeof e.figure === 'string' ? e.figure : '',
+      questions: (Array.isArray(e.questions) ? e.questions : []).filter(Boolean).map((q) => ({
+        text: cleanText(q.text),
+        marks: num(q.marks),
+        answer: cleanText(q.answer),
+        scheme: (Array.isArray(q.scheme) ? q.scheme : []).filter(Boolean).map((s) => ({ step: cleanText(s.step), marks: num(s.marks) }))
+      })).filter((q) => q.text)
+    })).filter((e) => e.questions.length);
+    if (!exercises.length) return null;
+    return {
+      title: cleanText(raw.title),
+      instructions: (Array.isArray(raw.instructions) ? raw.instructions : []).map(cleanText).filter(Boolean),
+      exercises
+    };
+  }
+
+  function checkPaper(p, f) {
+    const issues = [];
+    const allQ = p.exercises.flatMap((e) => e.questions);
+    const total = sum(allQ.map((q) => q.marks));
+    if (!close(total, f.totalMarks)) {
+      issues.push('مجموع نقاط الأسئلة هو ' + fmt(total) + ' وليس ' + f.totalMarks + '. عدّل النقاط يدوياً أو اضغط إعادة التوليد.');
+    }
+    const bad = allQ.filter((q) => !q.scheme.length || !close(sum(q.scheme.map((s) => s.marks)), q.marks)).length;
+    if (bad) issues.push(bad + ' سؤال من الأسئلة: مجموع سلّم تنقيطه لا يساوي نقاطه. راجع التصحيح.');
+    return issues;
+  }
+
+  // ---------- rendering (all model text goes in as plain text) ----------
+  // The exercise title with its total, written once: "التمرين 1 (5 نقطة)".
+  // head is the title text; the student paper passes the number from the exercise order, the correction keeps the model's title.
+  function exTitle(ex, L, head) {
+    return (head || ex.title) + ' (' + fmt(sum(ex.questions.map((q) => q.marks))) + ' ' + L.pts + ')';
+  }
+
+  // Header of the paper: three columns like the printed model. Every value comes from the form, never from the model.
+  // Right: school and date. Middle: the exam title, built from the form. Left: level and duration.
+  const HEAD_LABEL = { middle: 'متوسطة:', date: 'التاريخ:', level: 'المستوى:', duration: 'المدة:' };
+  const HEAD_TYPE = { 'فرض محروس': 'الفرض', 'اختبار فصلي': 'الاختبار', 'امتحان': 'الامتحان' };
+  const HEAD_TERM = { 'الأول': 'للثلاثي الأول', 'الثاني': 'للثلاثي الثاني', 'الثالث': 'للثلاثي الثالث' };
+  const HEAD_WIDTHS = [30, 40, 30];   // percent of the sheet width, in RTL order: right, middle, left
+  function dmyDate(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(iso));
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  }
+  function todayIso() {
+    const d = new Date();
+    const p2 = (n) => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  }
+  // The school as typed. A middle school gets the "متوسطة:" label; any other name is shown alone.
+  function schoolParts(v) {
+    const s = str(v);
+    const m = /^متوسطة(?:\s*:\s*|\s+|$)(.*)$/u.exec(s);
+    if (m) return { label: HEAD_LABEL.middle, value: str(m[1]) };
+    return { label: '', value: s };
+  }
+  // The exam title, built from the form: type, number and term on the first line, the subject on the second.
+  function headTitle(f) {
+    const type = HEAD_TYPE[str(f.type)] || 'الفرض';
+    const term = HEAD_TERM[str(f.trimester)] || '';
+    const first = [type, 'الأول', term].filter(Boolean).join(' ');
+    const subject = str(f.subject);
+    return subject ? [first, 'في مادة ' + subject] : [first];
+  }
+  // f holds the raw form values: school, date (YYYY-MM-DD), duration, level, subject, trimester, type.
+  function headerData(f) {
+    return {
+      school: schoolParts(f.school),
+      date: dmyDate(f.date),
+      level: str(f.level),
+      duration: str(f.duration),
+      title: headTitle(f)
+    };
+  }
+  function headerTable(d) {
+    const line = (label, value) => h('div', { class: 'head-line' },
+      label ? h('span', { class: 'flabel', text: label }) : null,
+      label ? ' ' : null,
+      h('span', { class: 'fval', text: value }));
+    return h('div', { class: 'head-wrap' },
+      h('table', { class: 'head-table', dir: 'rtl' },
+        h('colgroup', null, HEAD_WIDTHS.map((w) => h('col', { style: 'width:' + w + '%' }))),
+        h('tbody', null, h('tr', null,
+          h('td', { class: 'head-side' },
+            line(d.school.label, d.school.value),
+            line(HEAD_LABEL.date, d.date)),
+          h('td', { class: 'head-mid' },
+            h('div', { class: 'head-title' }, d.title.map((t) => h('span', { class: 'head-title-line', text: t })))),
+          h('td', { class: 'head-side' },
+            line(HEAD_LABEL.level, d.level),
+            line(HEAD_LABEL.duration, d.duration))))));
+  }
+  function liveHeaderSource() {
+    return {
+      school: $('school').value, date: $('examDate').value, duration: $('duration').value,
+      level: $('level').value, subject: $('subject').value, trimester: $('trimester').value, type: radio('type')
+    };
+  }
+  // While a paper is on screen, the header follows the form fields, so the printed values match what the teacher picks.
+  function syncHeader() {
+    if (!current) return;
+    const old = document.querySelector('#studentWrap .head-wrap');
+    if (old) old.replaceWith(headerTable(headerData(liveHeaderSource())));
+  }
+  // The "إظهار التعليمات" tick shows or hides the instructions block of the paper on screen at once.
+  // Printing measures the sheet again (fitSheetToPage), so it still fits one page with the block hidden.
+  function syncInstructions() {
+    const on = $('showInstr').checked;
+    document.querySelectorAll('#studentWrap .instr').forEach((el) => { el.hidden = !on; });
+  }
+
+  // The success line at the foot of the student paper: one phrase from this fixed list, picked at random
+  // each time a paper is rendered. The model never writes it. Every phrase is a known, accurate saying.
+  const FOOTER_PHRASES = [
+    'وَقُل رَّبِّ زِدْنِي عِلْمًا (طه: 114)',
+    'من جدّ وجد، ومن زرع حصد',
+    'النجاح ثمرة الجد والمثابرة، فاجتهد وثق بنفسك',
+    'اللهم انفعني بما علمتني، وعلّمني ما ينفعني، وزدني علما',
+    'بالتوفيق والنجاح يا بطل'
+  ];
+  function pickFooter() { return FOOTER_PHRASES[Math.floor(Math.random() * FOOTER_PHRASES.length)]; }
+
+  // ---------- figures (maths, history-geography, sciences, computing) ----------
+  // A figure is one inline SVG string from the model. It is parsed as XML, cleaned, and drawn under the exercise
+  // statement. Anything odd is dropped, so a bad or missing figure never breaks the paper.
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const SVG_DROP = new Set(['script', 'foreignobject', 'iframe', 'object', 'embed', 'image', 'use', 'style', 'link', 'meta',
+    'animate', 'animatemotion', 'animatetransform', 'animatecolor', 'set', 'handler', 'listener']);
+  const SVG_BAD_VALUE = /javascript:|expression\(|@import|https?:|data:|url\((?!\s*['"]?#)/i;
+  function cleanSvg(root) {
+    [root].concat(Array.from(root.querySelectorAll('*'))).forEach((el) => {
+      if (el !== root && SVG_DROP.has(el.localName.toLowerCase())) { el.remove(); return; }
+      Array.from(el.attributes).forEach((a) => {
+        const name = a.name.toLowerCase();
+        if (name === 'xmlns' || name.startsWith('xmlns:')) return;
+        const v = a.value;
+        const isLink = name === 'href' || name === 'xlink:href' || name === 'src';
+        if (name.startsWith('on') || name === 'style' || (isLink && !v.trim().startsWith('#')) || SVG_BAD_VALUE.test(v)) {
+          el.removeAttribute(a.name);
+        }
+      });
+    });
+    return root;
+  }
+  function figureNode(markup, withFigure) {
+    if (!withFigure || typeof markup !== 'string') return null;
+    try {
+      const m = markup.match(/<svg[\s>][\s\S]*<\/svg\s*>/i);
+      if (!m) return null;
+      let src = m[0];
+      const open = src.match(/<svg[^>]*>/i)[0];
+      if (!/xmlns=/.test(open)) src = src.replace(/<svg/i, '<svg xmlns="' + SVG_NS + '"');
+      const doc = new DOMParser().parseFromString(src, 'image/svg+xml');
+      if (doc.getElementsByTagName('parsererror').length) return null;
+      const root = doc.documentElement;
+      if (!root || root.localName.toLowerCase() !== 'svg') return null;
+      const svg = cleanSvg(document.importNode(root, true));
+      if (!svg.getAttribute('viewBox')) return null;
+      svg.removeAttribute('width');
+      svg.removeAttribute('height');
+      return svg;
+    } catch (e) {
+      return null;
+    }
+  }
+  function figureBlock(ex, f) {
+    const fig = figureNode(ex.figure, FIGURE_SUBJECTS.includes(f.subject));
+    return fig ? h('div', { class: 'ex-figure' }, fig) : null;
+  }
+
+  // The student paper: page 1 has the header and the first exercises; the last exercise (the integration
+  // situation) starts page 2. The two page wrappers only show their flip note, page numbers and subject line
+  // when the paper runs to two sheets (class two-pages, set by fitSheetToPage).
+  function renderStudent(p, f) {
+    const L = LABELS[f.lang];
+    const header = headerTable(headerData(f));
+    const showInstr = f.showInstructions !== false;
+    const instr = p.instructions.length
+      ? h('div', { class: 'instr', hidden: !showInstr }, h('h3', { text: L.instructions }), h('ul', null, p.instructions.map((t) => h('li', { text: t }))))
+      : null;
+    // The title is "التمرين N" with N taken from the exercise order, whatever the model wrote as the title.
+    // The last exercise is always the integration situation.
+    const last = p.exercises.length - 1;
+    const exercises = p.exercises.map((ex, ei) => {
+      const isLast = ei === last;
+      return h('section', { class: isLast ? 'ex ex-last' : 'ex' },
+        h('h3', { class: 'ex-title', text: exTitle(ex, L, isLast ? L.integration : L.exercise + ' ' + (ei + 1)) }),
+        ex.situation ? h('p', { class: 'situation', text: ex.situation }) : null,
+        figureBlock(ex, f),
+        ex.questions.map((q, qi) => h('div', { class: 'question' },
+          h('p', { class: 'q-text' },
+            h('span', { class: 'q-num', text: (qi + 1) + '.' }), ' ', q.text,
+            h('span', { class: 'muted', text: ' (' + fmt(q.marks) + ' ' + L.pts + ')' })),
+          h('div', { class: 'lines', 'aria-hidden': 'true' }, h('i'), h('i')))));
+    });
+    const page1 = h('div', { class: 'page page-1' },
+      h('div', { class: 'sheet-top' }, h('p', { text: L.republic }), h('p', { text: L.ministry })),
+      header, instr, exercises.slice(0, last),
+      h('div', { class: 'page-foot' }, h('span', { class: 'flip', text: L.flip }), h('span', { class: 'pageno', text: '1/2' })));
+    const page2 = h('div', { class: 'page page-2' },
+      h('p', { class: 'page2-line', text: f.subject + ' - ' + f.level }),
+      exercises.slice(last),
+      h('p', { class: 'sheet-footer', text: pickFooter() }),
+      h('div', { class: 'page-foot' }, h('span', { class: 'pageno', text: '2/2' })));
+    return h('article', { class: 'sheet', dir: L.dir, lang: f.lang, 'aria-label': L.student }, page1, page2);
+  }
+
+  function schemeTable(q, L) {
+    const qSum = sum(q.scheme.map((s) => s.marks));
+    const rows = q.scheme.map((s) => h('tr', null,
+      h('td', { text: s.step }),
+      h('td', { class: 'num', text: fmt(s.marks) })));
+    const head = h('thead', null, h('tr', null,
+      h('th', { text: L.step }),
+      h('th', { class: 'num', text: L.points })));
+    const foot = h('tfoot', null, h('tr', null,
+      h('th', { text: L.total }),
+      h('th', { class: 'num', text: fmt(qSum) })));
+    const table = h('table', { class: 'scheme' }, head, h('tbody', null, rows), foot);
+    return h('div', { class: 'tbl-wrap' }, table);
+  }
+
+  function schemeQuestion(q, qi, L) {
+    return h('div', { class: 'q-block' },
+      h('h4', { class: 'q-head', text: L.question + ' ' + (qi + 1) + ' (' + fmt(q.marks) + ' ' + L.pts + ')' }),
+      h('p', { class: 'q-text', text: q.text }),
+      h('p', { class: 'answer-label', text: L.answer }),
+      h('div', { class: 'answer', text: q.answer }),
+      h('p', { class: 'answer-label', text: L.scheme }),
+      schemeTable(q, L));
+  }
+
+  function renderScheme(p, f) {
+    const L = LABELS[f.lang];
+    const last = p.exercises.length - 1;
+    const exercises = p.exercises.map((ex, ei) => h('section', { class: 'ex' },
+      h('h3', { class: 'ex-title', text: exTitle(ex, L, ei === last ? L.integration : undefined) }),
+      ex.situation ? h('p', { class: 'situation', text: ex.situation }) : null,
+      figureBlock(ex, f),
+      ex.questions.map((q, qi) => schemeQuestion(q, qi, L))));
+    const total = sum(p.exercises.flatMap((e) => e.questions.map((q) => q.marks)));
+    return h('article', { class: 'sheet', dir: L.dir, lang: f.lang, 'aria-label': L.correction },
+      h('div', { class: 'sheet-top' }, h('p', { text: L.republic }), h('p', { text: L.ministry })),
+      h('h2', { class: 'sheet-title', text: p.title || f.subject }),
+      h('p', { class: 'sheet-sub', text: L.correction }),
+      exercises,
+      h('p', { class: 'grand-total', text: L.total + ' : ' + fmt(total) + ' / ' + f.totalMarks }));
+  }
+
+  let current = null;
+
+  function resetEditButtons() {
+    document.querySelectorAll('[data-act="edit"]').forEach((b) => {
+      b.textContent = 'تعديل';
+      b.setAttribute('aria-pressed', 'false');
+    });
+  }
+
+  function renderPaper(p, f) {
+    current = { paper: p, form: f };
+    const notices = checkPaper(p, f).map((t) => h('div', { class: 'notice warn', text: t }));
+    $('notices').replaceChildren(...notices);
+    $('studentWrap').replaceChildren(renderStudent(p, f));
+    $('schemeWrap').replaceChildren(renderScheme(p, f));
+    resetEditButtons();
+    $('loading').hidden = true;
+    $('errorBox').hidden = true;
+    $('output').hidden = false;
+    $('result').hidden = false;
+    showTab('student');
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showTab(name) {
+    const onStudent = name === 'student';
+    $('tabStudent').setAttribute('aria-selected', String(onStudent));
+    $('tabScheme').setAttribute('aria-selected', String(!onStudent));
+    $('tabStudent').tabIndex = onStudent ? 0 : -1;
+    $('tabScheme').tabIndex = onStudent ? -1 : 0;
+    $('panelStudent').hidden = !onStudent;
+    $('panelScheme').hidden = onStudent;
+  }
+
+  function showLoading() {
+    $('result').hidden = false;
+    $('loading').hidden = false;
+    $('errorBox').hidden = true;
+    $('output').hidden = true;
+    setBusy(true);
+  }
+
+  function showError(e) {
+    $('loading').hidden = true;
+    let msg = e.userMessage || MSG.unexpected;
+    if (current) msg += ' النتيجة السابقة ما زالت معروضة أسفله.';
+    $('errorText').textContent = msg;
+    $('errorSettings').hidden = !e.needsSettings;
+    $('errorBox').hidden = false;
+    $('output').hidden = !current;
+    $('result').hidden = false;
+    $('errorBox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function setBusy(on) {
+    $('generate').disabled = on;
+    $('regen').disabled = on;
+    $('generate').setAttribute('aria-busy', String(on));
+  }
+
+  async function onGenerate() {
+    const key = getKey();
+    if (!key) {
+      $('keyNotice').hidden = false;
+      openSettings();
+      return;
+    }
+    const f = readForm();
+    const problem = validateForm(f);
+    if (problem) {
+      $('formError').textContent = problem;
+      $('formError').hidden = false;
+      $('formError').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    $('formError').hidden = true;
+    const model = readModel();
+    if (!model) {
+      showError(appError('اسم النموذج في الإعدادات المتقدمة غير صالح.', { settings: true }));
+      return;
+    }
+    showLoading();
+    try {
+      const raw = await callGemini(buildPrompt(f), key, model);
+      const paper = normalize(raw);
+      if (!paper) throw appError(MSG.badShape);
+      renderPaper(paper, f);
+    } catch (e) {
+      showError(e && e.userMessage ? e : appError(MSG.unexpected));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // ---------- lesson suggestions (the teacher reviews before anything reaches the lessons field) ----------
+  const SUGGEST_MAX = 30;
+
+  function buildSuggestPrompt(f) {
+    return `You help an Algerian middle school teacher (التعليم المتوسط, 1AM to 4AM) who follows the Algerian Ministry of National Education programme (second generation programmes).
+
+List the lessons (الدروس) of the subject below for this year and this term, as they are usually taught in the Algerian programme.
+
+- Subject: ${f.subject}
+- Level / grade: ${f.level}
+- Term: ${TERM_EN[f.trimester] || f.trimester} (الفصل ${f.trimester})
+
+Rules:
+1. Output language: Arabic (Modern Standard Arabic, as used in Algerian school textbooks).
+2. Give between 3 and 15 lesson titles. Each title is short (2 to 8 words).
+3. Only lessons that belong to this subject, year and term. If you are not sure about a lesson, leave it out.
+4. Return only a JSON array of strings, with no text before or after it. Example shape: ["عنوان الدرس الأول", "عنوان الدرس الثاني"]`;
+  }
+
+  // Accepts an array of strings (or of objects with a title), or an object holding such an array.
+  function parseSuggestions(raw) {
+    let arr = raw;
+    if (arr && !Array.isArray(arr) && typeof arr === 'object') {
+      arr = Object.values(arr).find((v) => Array.isArray(v));
+    }
+    if (!Array.isArray(arr)) return [];
+    const out = [];
+    const seen = new Set();
+    for (const item of arr) {
+      let t = '';
+      if (typeof item === 'string') t = item;
+      else if (item && typeof item === 'object') t = item.title || item.name || item.lesson || '';
+      t = str(t).replace(/\s+/g, ' ').replace(/^(\d+[.)]|[-*•])\s+/, '').trim();
+      if (!t || t.length > 120) continue;
+      const k = t.toLowerCase();
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push(t);
+      if (out.length >= SUGGEST_MAX) break;
+    }
+    return out;
+  }
+
+  function setSuggestStatus(msg) {
+    $('suggestStatus').textContent = msg || '';
+    $('suggestStatus').hidden = !msg;
+  }
+
+  function showSuggestions(list) {
+    const rows = list.map((t) => h('div', { class: 'check-row' },
+      h('input', { type: 'checkbox', checked: true, 'aria-label': 'اختيار الدرس' }),
+      h('input', { type: 'text', value: t, 'aria-label': 'نص الدرس' })));
+    $('suggestList').replaceChildren(...rows);
+    $('suggestPanel').hidden = false;
+    $('suggestPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function applySuggestions() {
+    const picked = Array.from($('suggestList').querySelectorAll('.check-row'))
+      .filter((r) => r.querySelector('input[type="checkbox"]').checked)
+      .map((r) => str(r.querySelector('input[type="text"]').value))
+      .filter(Boolean);
+    if (!picked.length) { setSuggestStatus(MSG.suggestNoneTicked); return; }
+    $('lessons').value = picked.join('، ');
+    setSuggestStatus('');
+    toast(MSG.suggestApplied);
+  }
+
+  async function onSuggest() {
+    const key = getKey();
+    if (!key) {
+      setSuggestStatus(MSG.suggestNoKey);
+      $('keyNotice').hidden = false;
+      return;
+    }
+    const f = readForm();
+    const model = readModel();
+    if (!model) { setSuggestStatus(MSG.suggestFail); return; }
+    const btn = $('suggestBtn');
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    setSuggestStatus(MSG.suggestLoading);
+    try {
+      const raw = await callGemini(buildSuggestPrompt(f), key, model);
+      const list = parseSuggestions(raw);
+      if (!list.length) throw new Error('no lessons');
+      setSuggestStatus('');
+      showSuggestions(list);
+    } catch (e) {
+      // Never show the raw error: the teacher only needs to know to retry or type by hand.
+      setSuggestStatus(MSG.suggestFail);
+    } finally {
+      btn.disabled = false;
+      btn.removeAttribute('aria-busy');
+    }
+  }
+
+  // ---------- toolbar actions ----------
+  function sheetIn(panel) { return panel.querySelector('.sheet'); }
+
+  // The printable area of A4 with the 15 mm side margins and 14 mm top and bottom margins, in CSS px (96 px per inch).
+  const PAGE_W = 680;   // 210 mm - 2 x 15 mm = 180 mm
+  const PAGE_H = 1016;  // 297 mm - 2 x 14 mm = 269 mm
+  let fittedPanel = null; // the panel whose sheet is currently sized for paper
+  const ZOOM_MIN = 0.55;
+  const ZOOM_MAX = 1.25;
+  // Printers and browsers paginate a little shorter than the nominal page, so the fit keeps a margin.
+  const FIT_LIMIT = PAGE_H * 0.92;
+
+  // The sheet is laid out at width PAGE_W / z and zoomed by z, so it is PAGE_W wide on paper, with no side margins.
+  function layoutSheet(sheet, z, zoom) {
+    sheet.style.zoom = String(zoom);
+    sheet.style.width = (PAGE_W / z).toFixed(2) + 'px';
+  }
+  // Height on paper of the given nodes at zoom z: measured at zoom 1 with the width for z, then scaled by z.
+  function paperHeight(sheet, z, nodes) {
+    layoutSheet(sheet, z, 1);
+    return Math.max(...nodes.map((el) => el.getBoundingClientRect().height)) * z;
+  }
+  // The largest zoom in [ZOOM_MIN, ZOOM_MAX] at which the nodes fit one page; null when even ZOOM_MIN does not.
+  function bestZoom(sheet, nodes) {
+    const fits = (z) => paperHeight(sheet, z, nodes) <= FIT_LIMIT;
+    if (fits(ZOOM_MAX)) return ZOOM_MAX;
+    if (!fits(ZOOM_MIN)) return null;
+    let lo = ZOOM_MIN;
+    let hi = ZOOM_MAX;
+    for (let i = 0; i < 12; i++) {
+      const mid = (lo + hi) / 2;
+      if (fits(mid)) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+
+  // The sheet gets the printable width and the largest text size (up to 1.25x) that keeps it on one A4 page.
+  // If it does not fit even at the smallest size, it runs to two sheets: page 1 ends with the flip note,
+  // page 2 starts after a page break. The success line at the foot is inside the sheet and is counted too.
+  function fitSheetToPage(panel) {
+    const sheet = sheetIn(panel);
+    if (!sheet) return;
+    document.body.classList.add('is-printing');
+    if (sheet.dataset.oldWidth === undefined) sheet.dataset.oldWidth = sheet.style.width;
+    sheet.classList.remove('two-pages');
+    const pages = Array.from(sheet.querySelectorAll('.page'));
+    pages.forEach((pg) => { pg.style.minHeight = ''; });
+    let z = bestZoom(sheet, [sheet]);
+    if (z === null) {
+      sheet.classList.add('two-pages');
+      z = bestZoom(sheet, pages);
+      if (z === null) z = ZOOM_MIN;
+      const pageMin = (PAGE_H * 0.94 / z).toFixed(2) + 'px';
+      pages.forEach((pg) => { pg.style.minHeight = pageMin; });
+    }
+    layoutSheet(sheet, z, z);
+    fittedPanel = panel;
+  }
+  function resetSheetFit(panel) {
+    document.body.classList.remove('is-printing');
+    const sheet = sheetIn(panel);
+    fittedPanel = null;
+    if (!sheet) return;
+    sheet.classList.remove('two-pages');
+    sheet.querySelectorAll('.page').forEach((pg) => { pg.style.minHeight = ''; });
+    sheet.style.width = sheet.dataset.oldWidth || '';
+    sheet.style.zoom = '';
+    delete sheet.dataset.oldWidth;
+  }
+
+  function doPrint(panel) {
+    try {
+      if (fittedPanel) resetSheetFit(fittedPanel);
+      fitSheetToPage(panel);
+      window.print();
+    } catch (e) {
+      resetSheetFit(panel);
+      toast(MSG.printBlocked);
+    }
+  }
+
+  // Printing from the browser menu (Ctrl+P) gets the same fit; the sheet is put back after printing.
+  function visiblePanel() { return document.querySelector('.panel:not([hidden])'); }
+  window.addEventListener('beforeprint', () => {
+    if (fittedPanel) return;
+    const p = visiblePanel();
+    if (p && sheetIn(p)) fitSheetToPage(p);
+  });
+  window.addEventListener('afterprint', () => {
+    if (fittedPanel) resetSheetFit(fittedPanel);
+  });
+
+  async function doCopy(panel) {
+    const sheet = sheetIn(panel);
+    if (!sheet) return;
+    const text = sheet.innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(MSG.copied);
+      return;
+    } catch (e) { /* use the fallback below */ }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    toast(ok ? MSG.copied : MSG.copyFailed);
+  }
+
+  function toggleEdit(panel, btn) {
+    const sheet = sheetIn(panel);
+    if (!sheet) return;
+    const on = sheet.contentEditable !== 'true';
+    sheet.contentEditable = on ? 'true' : 'false';
+    sheet.classList.toggle('editing', on);
+    btn.textContent = on ? 'انتهيت من التعديل' : 'تعديل';
+    btn.setAttribute('aria-pressed', String(on));
+    if (on) toast('يمكنك الآن تعديل النص مباشرة.');
+  }
+
+  // ---------- wiring ----------
+  function init() {
+    $('model').value = str(getItem(MODEL_NAME)) || DEFAULT_MODEL;
+    refreshKeyUI();
+    $('examDate').value = todayIso();
+    ['school', 'examDate', 'duration', 'level', 'subject', 'trimester'].forEach((id) => {
+      $(id).addEventListener('input', syncHeader);
+      $(id).addEventListener('change', syncHeader);
+    });
+    document.querySelectorAll('input[name="type"]').forEach((r) => r.addEventListener('change', syncHeader));
+    $('showInstr').addEventListener('change', syncInstructions);
+
+    $('openSettings').addEventListener('click', openSettings);
+    $('keyNoticeBtn').addEventListener('click', openSettings);
+    $('errorSettings').addEventListener('click', openSettings);
+    $('saveKey').addEventListener('click', saveKey);
+    $('apiKey').addEventListener('keydown', (e) => { if (e.key === 'Enter') saveKey(); });
+    $('deleteKey').addEventListener('click', deleteKey);
+    $('toggleKey').addEventListener('click', () => {
+      const inp = $('apiKey');
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      $('toggleKey').textContent = show ? 'إخفاء' : 'إظهار';
+    });
+    $('model').addEventListener('change', () => {
+      const v = str($('model').value) || DEFAULT_MODEL;
+      $('model').value = v;
+      if (v === DEFAULT_MODEL) removeItem(MODEL_NAME); else setItem(MODEL_NAME, v);
+    });
+    $('resetModel').addEventListener('click', () => {
+      $('model').value = DEFAULT_MODEL;
+      removeItem(MODEL_NAME);
+      toast('رجعنا إلى النموذج الافتراضي.');
+    });
+
+    $('generate').addEventListener('click', onGenerate);
+    $('regen').addEventListener('click', onGenerate);
+
+    $('suggestBtn').addEventListener('click', onSuggest);
+    $('applySuggest').addEventListener('click', applySuggestions);
+    $('hideSuggest').addEventListener('click', () => { $('suggestPanel').hidden = true; });
+
+    $('tabStudent').addEventListener('click', () => showTab('student'));
+    $('tabScheme').addEventListener('click', () => showTab('scheme'));
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const panel = btn.closest('.panel');
+      if (!panel) return;
+      const act = btn.dataset.act;
+      if (act === 'print') doPrint(panel);
+      else if (act === 'copy') doCopy(panel);
+      else if (act === 'edit') toggleEdit(panel, btn);
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
